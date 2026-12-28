@@ -18,7 +18,7 @@ jobs:
           assert isinstance(cfg.get("days"), dict), "ship30.json needs days"
           for p in ["prices.json", "schemas/receipt.schema.json"] + glob.glob("evidence/*.json"):
               json.load(open(p))
-          for p in glob.glob("data/*.jsonl") + glob.glob("prompts/*.jsonl"):
+          for p in glob.glob("data/*.jsonl") + glob.glob("corpus/*.jsonl") + glob.glob("prompts/*.jsonl"):
               [json.loads(l) for l in open(p, encoding="utf-8") if l.strip()]
           ex = open(".env.example").read()
           assert all(n in ex for n in ("LLM_BASE_URL", "LLM_API_KEY", "LLM_MODEL")), ".env.example must list the three LLM_ names"

@@ -4,8 +4,12 @@
 !.env.example
 .dev.vars
 
-# Day 4 call counter
+# Day 4 call counter, day 16 index
 .ship30/
+
+# Day 14 uploads
+uploads/*
+!uploads/.gitkeep
 
 # Python
 __pycache__/

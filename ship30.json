@@ -9,6 +9,22 @@
     "4": { "ask": "python ask.py" },
     "5": { "extract": "python extract.py" },
     "6": { "summarize": "python summarize.py" },
-    "7": { "triage": "python triage.py", "test": "pytest -q" }
+    "7": { "triage": "python triage.py", "test": "pytest -q" },
+    "8": { "spec": "specs/notes.md", "acceptance": "specs/acceptance.json" },
+    "9": { "notes": "python notes.py" },
+    "10": { "test": "pytest -q", "coverage": "coverage run --include=notes_core.py -m pytest -q && coverage json -o coverage/coverage.json" },
+    "11": { "findings": "review/findings.json" },
+    "12": { "workflow": ".github/workflows/ci.yml", "lint": "ruff check ." },
+    "13": { "grades": "python legacy/grades.py" },
+    "14": { "upload": "python legacy/upload.py" },
+    "15": { "inception": "aidlc/inception.md", "golden": "data/golden.jsonl" },
+    "16": { "search": "python search.py" },
+    "17": { "answer": "python answer.py" },
+    "18": { "agent-calc": "python agent_calc.py" },
+    "19": { "mcp": "python mcp_server.py" },
+    "20": { "agent": "python agent.py" },
+    "21": { "eval": "python eval.py" },
+    "22": { "design": "design/support-agent.md", "numbers": "design/support-agent.json" },
+    "23": { "url": "https://your-demo.vercel.app", "serve": "python web/app.py" }
   }
 }

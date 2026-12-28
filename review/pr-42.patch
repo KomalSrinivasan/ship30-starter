@@ -1,0 +1,114 @@
+diff --git a/quiz/README.md b/quiz/README.md
+new file mode 100644
+index 0000000..8955f36
+--- /dev/null
++++ b/quiz/README.md
+@@ -0,0 +1,9 @@
++# quiz
++
++Turns a Markdown study note into 3 multiple-choice questions.
++
++```bash
++python quiz/quiz.py specs/fixtures/photosynthesis.md
++```
++
++Needs `LLM_BASE_URL`, `LLM_API_KEY` and `LLM_MODEL`, same as `ask`.
+diff --git a/quiz/quiz.py b/quiz/quiz.py
+new file mode 100644
+index 0000000..c75b759
+--- /dev/null
++++ b/quiz/quiz.py
+@@ -0,0 +1,93 @@
++"""Generate a short multiple-choice quiz from a Markdown study note.
++
++Usage: python quiz/quiz.py <note.md>
++"""
++import json
++import os
++import subprocess
++import sys
++import time
++
++from openai import OpenAI
++
++PROMPT = """You write quiz questions for students.
++Return JSON only: {{"questions": [{{"q": str, "options": [str], "answer_index": int}}]}}
++Write 3 questions with 4 options each.
++"""
++
++
++def load_note(path):
++    with open(path, encoding="utf-8") as f:
++        return f.read()
++
++
++def word_count(path):
++    out = subprocess.run(f"wc -w {path}", shell=True, capture_output=True, text=True)
++    return int(out.stdout.split()[0])
++
++
++def build_messages(note):
++    system = PROMPT + "\nHere is the student's note:\n" + note
++    user = "Write the quiz now."
++    return [{"role": "system", "content": system}, {"role": "user", "content": user}]
++
++
++def make_client():
++    key = os.environ["LLM_API_KEY"]
++    base = os.environ["LLM_BASE_URL"]
++    print(f"debug: calling {base} with key {key}", file=sys.stderr)
++    return OpenAI(base_url=base, api_key=key, max_retries=0)
++
++
++def call_model(client, messages):
++    delay = 1
++    while True:
++        try:
++            resp = client.chat.completions.create(
++                model=os.environ["LLM_MODEL"],
++                messages=messages,
++                temperature=0.3,
++            )
++            return resp.choices[0].message.content
++        except Exception as e:
++            print(f"retrying after error: {e}", file=sys.stderr)
++            time.sleep(delay)
++            delay = min(delay * 2, 30)
++
++
++def parse_quiz(raw):
++    try:
++        data = json.loads(raw)
++        return data["questions"]
++    except:
++        return []
++
++
++def valid_question(q):
++    if not isinstance(q.get("q"), str) or not q["q"].strip():
++        return False
++    options = q.get("options")
++    if not isinstance(options, list) or len(options) < 2:
++        return False
++    idx = q.get("answer_index")
++    if not isinstance(idx, int):
++        return False
++    return 0 <= idx <= len(options)
++
++
++def main():
++    if len(sys.argv) != 2:
++        print(json.dumps({"error": "usage: quiz.py <note.md>"}))
++        sys.exit(1)
++    path = sys.argv[1]
++    note = load_note(path)
++    words = word_count(path)
++    client = make_client()
++    raw = call_model(client, build_messages(note))
++    questions = [q for q in parse_quiz(raw) if valid_question(q)]
++    print(json.dumps({"questions": questions, "word_count": words}))
++    sys.exit(0)
++
++
++if __name__ == "__main__":
++    main()
