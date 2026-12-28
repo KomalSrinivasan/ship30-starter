@@ -1,0 +1,9 @@
+Green Leaf Cafe
+Bill no 4471   2027-01-05 13:42
+
+Masala dosa         1    90.00
+Filter coffee       2    40.00
+Paneer roll         1   120.00
+
+Total: Rs 290.00
+Paid by UPI

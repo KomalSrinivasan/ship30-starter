@@ -1,0 +1,20 @@
+{"id": "t1", "text": "The app crashes every time I open the settings page on Android 14.", "label": "bug"}
+{"id": "t2", "text": "I was charged twice for the same order last Tuesday.", "label": "billing"}
+{"id": "t3", "text": "Could you add a dark mode? The white screen hurts my eyes at night.", "label": "feature_request"}
+{"id": "t4", "text": "How do I change the email address on my account?", "label": "question"}
+{"id": "t5", "text": "Export to CSV gives an empty file even though my table has 200 rows.", "label": "bug"}
+{"id": "t6", "text": "My invoice shows the old price after I downgraded my plan.", "label": "billing"}
+{"id": "t7", "text": "Please let us schedule reports to go out every Monday morning.", "label": "feature_request"}
+{"id": "t8", "text": "Is there a limit on how many team members I can invite?", "label": "question"}
+{"id": "t9", "text": "The search box returns no results when the query has an apostrophe.", "label": "bug"}
+{"id": "t10", "text": "I cancelled last month but my card was still debited on the 1st.", "label": "billing"}
+{"id": "t11", "text": "It would be great to have keyboard shortcuts for moving between tabs.", "label": "feature_request"}
+{"id": "t12", "text": "Where can I find the API documentation for webhooks?", "label": "question"}
+{"id": "t13", "text": "After the last update, notifications arrive two hours late.", "label": "bug"}
+{"id": "t14", "text": "Can I get a GST invoice with my company name on it for the annual plan?", "label": "billing"}
+{"id": "t15", "text": "Add an option to sign in with a magic link instead of a password.", "label": "feature_request"}
+{"id": "t16", "text": "What time zone are the usage graphs shown in?", "label": "question"}
+{"id": "t17", "text": "The upload button does nothing in Safari, no error shown.", "label": "bug"}
+{"id": "t18", "text": "Why did my bill go up from 499 to 799 rupees this month?", "label": "billing"}
+{"id": "t19", "text": "We need a way to archive old projects instead of deleting them.", "label": "feature_request"}
+{"id": "t20", "text": "Do you offer a student discount, and how do I apply for it?", "label": "question"}

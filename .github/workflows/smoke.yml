@@ -1,0 +1,30 @@
+name: smoke
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Contract and repo hygiene
+        run: |
+          python3 - <<'PY'
+          import json, glob, subprocess, sys
+          cfg = json.load(open("ship30.json"))
+          assert isinstance(cfg.get("username"), str), "ship30.json needs username"
+          assert cfg.get("runtime") in ("python", "node"), "runtime must be python or node"
+          assert str(cfg.get("install", "")).strip(), "ship30.json needs install"
+          assert isinstance(cfg.get("days"), dict), "ship30.json needs days"
+          for p in ["prices.json", "schemas/receipt.schema.json"] + glob.glob("evidence/*.json"):
+              json.load(open(p))
+          for p in glob.glob("data/*.jsonl") + glob.glob("prompts/*.jsonl"):
+              [json.loads(l) for l in open(p, encoding="utf-8") if l.strip()]
+          ex = open(".env.example").read()
+          assert all(n in ex for n in ("LLM_BASE_URL", "LLM_API_KEY", "LLM_MODEL")), ".env.example must list the three LLM_ names"
+          tracked = subprocess.run(["git", "ls-files"], capture_output=True, text=True).stdout.split()
+          bad = [p for p in tracked if p.split("/")[-1] in (".env", ".dev.vars")]
+          assert not bad, f"secret files are committed: {bad}. Remove them and revoke the key."
+          assert subprocess.run(["git", "check-ignore", "-q", ".env"]).returncode == 0, ".gitignore must cover .env"
+          print("smoke ok")
+          PY

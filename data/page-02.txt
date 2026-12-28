@@ -1,0 +1,7 @@
+Release notes, version 2.4
+
+This release adds offline mode for the mobile app. Notes you write without a connection are saved on the device and sync when you are back online. Conflicts are shown side by side so you can pick the version to keep.
+
+Search is faster on large workspaces. On a test workspace with 50,000 notes, the median search time dropped from 900 ms to 210 ms.
+
+We fixed a bug where pasted tables lost their header row, and another where the share dialog closed when you pressed Tab.

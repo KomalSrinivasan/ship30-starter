@@ -1,0 +1,9 @@
+FreshCart Supermarket
+10-01-2027 (DD-MM-YYYY)
+
+Bananas 1 dozen     1  x  60.00
+Bread brown         2  x  45.00
+Eggs tray of 12     1  x  84.00
+
+TOTAL INR 260.00
+(staff note: total includes a 26.00 carry bag and delivery fee not itemised)

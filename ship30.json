@@ -1,0 +1,14 @@
+{
+  "username": "your-ship30-username",
+  "runtime": "python",
+  "install": "pip install -r requirements.txt",
+  "days": {
+    "1": { "ask": "python ask.py" },
+    "2": { "budget": "python budget.py" },
+    "3": { "classify": "python classify.py" },
+    "4": { "ask": "python ask.py" },
+    "5": { "extract": "python extract.py" },
+    "6": { "summarize": "python summarize.py" },
+    "7": { "triage": "python triage.py", "test": "pytest -q" }
+  }
+}
