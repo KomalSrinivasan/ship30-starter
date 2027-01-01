@@ -1,21 +1,5 @@
 # Day 19: MCP server
 
-Brief: https://theagenticdev.dev/ship30/day/19
+Unlocks on 19 January 2027 at 00:00 IST.
 
-Wrap your day 16 search in a stdio MCP server with one read-only tool, `search_docs`.
-
-Files for today (repo root):
-
-```
-mcp_server.py   # or mcp-server.mjs
-rag_core.py     # day 16 search, imported here
-evidence/day-19.json
-```
-
-Contract entry:
-
-```json
-"19": { "mcp": "python mcp_server.py" }
-```
-
-Node: `"mcp": "node mcp-server.mjs"`.
+The brief, the files you need and the contract entry appear at https://theagenticdev.dev/ship30/day/19 when the day opens.

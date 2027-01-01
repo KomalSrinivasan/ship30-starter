@@ -25,7 +25,7 @@ review/             # day 11 pull request to review, do not edit the patch
 legacy/             # day 13 grades code to refactor, day 14 upload code to fix
 uploads/            # day 14 output folder
 corpus/             # day 15 to 21 help-doc chunks, do not edit
-day-01/ ... day-23/ # one folder per day: brief link, files, contract entry
+day-01/ ... day-23/ # one folder per day; each links to its brief, which opens on that day
 ```
 
 `legacy/upload.py` and `legacy/upload.js` are insecure on purpose. They exist so you can practise fixing them on day 14. The key inside is fake and the report URL can never resolve.
@@ -34,7 +34,7 @@ Your code lives in the repo root. The grader reads `ship30.json`, `prompts/`, `e
 
 ## Submitting
 
-1. Add the day's entry to `ship30.json` (each day folder shows the exact line).
+1. Add the day's entry to `ship30.json` (each brief shows the exact line).
 2. Commit and push.
 3. Paste your repo URL on that day's page, for example https://theagenticdev.dev/ship30/day/1.
 
